@@ -1,0 +1,39 @@
+==================================================
+Network Intrusion Detection System (NIDS) Summary Report
+==================================================
+
+1. Model Performance Overview:
+   - Primary Model: Random Forest
+   - Overall Accuracy: 75.12%
+   - Macro F1-Score:    48.24%
+   - Weighted F1-Score: 70.46%
+
+2. Classification Breakdown:
+              precision    recall  f1-score   support
+
+         DoS       0.96      0.80      0.87      7460
+      Normal       0.65      0.97      0.78      9711
+       Probe       0.81      0.60      0.69      2421
+         R2L       0.95      0.02      0.04      2885
+         U2R       0.33      0.01      0.03        67
+
+    accuracy                           0.75     22544
+   macro avg       0.74      0.48      0.48     22544
+weighted avg       0.81      0.75      0.70     22544
+
+
+3. Analysis of Detection Difficulties:
+   - Hardest Attack Classes to Detect: U2R (User to Root) and R2L (Remote to Local).
+   - Key Reasons:
+     1. Severe Class Imbalance: U2R and R2L attacks represent a tiny fraction (<1%) of overall traffic.
+     2. Subtle Behavioral Signatures: U2R and R2L attacks often closely mimic legitimate user operations 
+        (e.g., password guesses or buffer overflow commands inside normal HTTP/FTP payloads), 
+        making them significantly harder to distinguish compared to high-volume volumetric attacks like DoS.
+
+4. Output Files Generated:
+   - nids_model.pkl (Trained Random Forest classifier pipeline artifact)
+   - correlation_heatmap.png (Feature correlation matrix)
+   - class_distribution.png (5-class target breakdown)
+   - feature_importance.png (Top 15 Random Forest feature importances)
+   - confusion_matrix.png (Normalized prediction performance heatmap)
+   - summary.txt (This evaluation overview file)
